@@ -43,7 +43,7 @@ jobs:
           fi
       - name: Deploy or clean up preview
         if: steps.credentials.outputs.available == 'true'
-        uses: mynameistito/alchemy-deploy@e5efe94438fa222f7cf4db976cebb33ae42efae4 # Alchemy beta.88
+        uses: mynameistito/alchemy-deploy@0d30ab923a9ffbfaef905d127e015239cc3fdfeb # v4.0.3
         with:
           worker-name: hamilton-bin-day
           deploy-command: bunx --no-install alchemy deploy --stage "$STAGE" --yes
@@ -87,7 +87,7 @@ jobs:
           fi
       - name: Reconcile closed pull-request previews
         if: steps.credentials.outputs.available == 'true'
-        uses: mynameistito/alchemy-deploy@e5efe94438fa222f7cf4db976cebb33ae42efae4 # Alchemy beta.88
+        uses: mynameistito/alchemy-deploy@0d30ab923a9ffbfaef905d127e015239cc3fdfeb # v4.0.3
         with:
           worker-name: hamilton-bin-day
           deploy-command: bun ./node_modules/alchemy/bin/cli.js deploy --stage "$STAGE" --yes
